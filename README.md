@@ -3,7 +3,7 @@
 **A daemon written in V, designed and intended to be run as a microservice,
 <br />implementing a simple urban bus routing prototype**
 
-**Rationale:** This project is a *direct* **[V](https://vlang.io "The V Programming Language")** port of the earlier developed **Urban bus routing microservice prototype**, written in C99 using **[libsoup-3.0](https://libsoup.gnome.org/libsoup-3.0/ "Soup &ndash; 3.0: HTTP client/server library for GNOME")** web client/server library, and tailored to be run as a microservice in a Docker container. The following description of the underlying architecture and logics has been taken **[from here](https://github.com/rgolubtsov/transroutownish-proto-bus-libsoup/blob/main/README.md)** almost as is, without any principal modifications or adjustment.
+**Rationale:** This project is a *direct* **[V](https://vlang.io "The V Programming Language")** port of the earlier developed **Urban bus routing microservice prototype**, written in C99 using **[libsoup-3.0](https://libsoup.gnome.org/libsoup-3.0/ "Soup &ndash; 3.0: HTTP client/server library for GNOME")** web client/server library, and tailored to be run as a microservice in a Docker container. The following description of the underlying architecture and logics has been taken **[from here](https://github.com/rgolubtsov/transroutownish-proto-bus-libsoup/blob/main/README.md)** almost as is, without any principal modifications or with little adjustment.
 
 Consider an IoT system that aimed at planning and forming a specific bus route for a hypothetical passenger. One crucial part of such system is a **module**, that is responsible for filtering bus routes between two arbitrary bus stops where a direct route is actually present and can be found easily. Imagine there is a fictional urban public transportation agency that provides a wide series of bus routes, which covered large city areas, such that they are consisting of many bus stop points in each route. Let's name this agency **Trans-RoutE-Townish Co., Ltd.** or in the Net representation&mdash;**transroutownish.com**, hence the name of the project.
 
@@ -27,6 +27,14 @@ There are some constraints:
 3. Any bus stop ID may occure in the current route only once, but it might be presented in any other route too.
 
 The list of routes is usually mentioned throughout the source code of this module as a **routes data store** and a sample routes data store can be found in the `data/` directory of this repo.
+
+Since the microservice architecture for building independent backend modules of a composite system is very prevalent and widely adopted nowadays, this seems quite natural to create a microservice that might be containerized and run as a daemon serving a continuous flow of HTTP requests.
+
+Generally speaking, this project might be explored as a PoC (Proof of Concept) on how to develop V REST API service, running standalone as a conventional daemon in host or VM environment or in a containerized form managed by Docker.
+
+Surely, one may consider this project to be suitable for a wide variety of applied areas and may use this prototype as: (1) a template for building similar microservices, (2) for evolving it to make something more universal, or (3) to simply explore it and take out some snippets and techniques from it for *educational purposes*, etc.
+
+---
 
 **TBD** :cd:
 
