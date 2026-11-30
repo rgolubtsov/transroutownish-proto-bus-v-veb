@@ -13,7 +13,6 @@
 
 module main
 
-fn main() {
-}
+fn main() {}
 
 // vim:set nu et ts=4 sw=4:
