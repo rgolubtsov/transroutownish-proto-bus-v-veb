@@ -9,10 +9,10 @@
  * (See the LICENSE file at the top of the source tree.)
  */
 
-// The main module of the daemon ----------------------------------------------
-
+// The main module of the daemon.
 module main
 
+// main defines the microservice entry point.
 fn main() {}
 
 // vim:set nu et ts=4 sw=4:
