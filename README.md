@@ -44,6 +44,25 @@ Surely, one may consider this project to be suitable for a wide variety of appli
 
 ## Building
 
+The microservice might be built and run successfully under **Arch Linux** (proven).&mdash;First install the necessary dependencies (`base-devel`, `tcc`, `docker`, `docker-buildx`):
+
+```
+$ sudo pacman -Syu base-devel tcc docker docker-buildx
+...
+```
+
+The V package can be installed from the AUR (Arch User Repository) since it is not yet added to the official Arch Linux repositories.
+
+**TBD** :cd:
+
+**Build** the microservice using the **V frontend**:
+
+```
+$ BIN_DIR="bin"; \
+  SRC_DIR="."; \
+  v -o ${BIN_DIR}/busd ${SRC_DIR}
+```
+
 **TBD** :cd:
 
 ## Running
