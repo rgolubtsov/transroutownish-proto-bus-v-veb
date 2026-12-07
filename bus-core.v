@@ -15,47 +15,34 @@ module main
 import log
 import os
 
-// Helper constants.
-const o_bracket = '['
-const c_bracket = ']'
-
-// Logging-related constants.
-const log_dir = './log/'
-const logfile = 'bus.log'
-const logtime = '[YYYY-MM-DD][HH:mm:ss]'
-
-const daemon_name_          = 'Trans-RoutE-Townish'
-const server_port_          = 8765
-const logger_debug_enabled_ = true
+import helper as h {dbg_, cleanup_}
 
 // main defines the microservice entry point.
 fn main() {
     // Creating and configuring the main logger of the daemon.
     mut l := log.Log{}
-    if !os.exists(log_dir) {os.mkdir(log_dir, os.MkdirParams{})!}
-    l.set_full_logpath(log_dir + logfile)
-    l.set_custom_time_format(logtime)
+    if !os.exists(h.log_dir) {os.mkdir(h.log_dir, os.MkdirParams{})!}
+    l.set_full_logpath(h.log_dir + h.logfile)
+    l.set_custom_time_format(h.logtime)
     l.set_always_flush(true)
     l.set_local_time(true)
     l.log_to_console_too()
 
     // TODO: Identify whether debug logging is enabled.
-    dbg := logger_debug_enabled_
+    dbg := h.logger_debug_enabled_
 
-    daemon_name := daemon_name_
+    daemon_name := h.daemon_name_
 
     // TODO: Get the port number used to run the inbuilt web server.
-    server_port := server_port_
+    server_port := h.server_port_
 
-    l.info(o_bracket + l.get_local_time().str() + c_bracket)
-    l.info(o_bracket + dbg.str()                + c_bracket)
+    l.info(h.o_bracket + l.get_local_time().str() + h.c_bracket)
+    l.info(h.o_bracket + dbg.str()                + h.c_bracket)
 
-    if dbg {
-        l.debug(o_bracket + daemon_name       + c_bracket)
-        l.debug(o_bracket + server_port.str() + c_bracket)
-    }
+    dbg_(dbg, l, h.o_bracket + daemon_name       + h.c_bracket)
+    dbg_(dbg, l, h.o_bracket + server_port.str() + h.c_bracket)
 
-    l.close()
+    cleanup_(l)
 }
 
 // vim:set nu et ts=4 sw=4:
