@@ -67,6 +67,14 @@ $ BIN_DIR="bin"; \
 
 ## Running
 
+**Run** the microservice using its executable directly, built previously by the V frontend:
+
+```
+$ ./bin/busd; echo $?
+...
+0
+```
+
 **TBD** :cd:
 
 ## Consuming
