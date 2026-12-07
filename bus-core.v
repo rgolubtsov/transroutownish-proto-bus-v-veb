@@ -34,9 +34,10 @@ fn main() {
     mut l := log.Log{}
     if !os.exists(log_dir) {os.mkdir(log_dir, os.MkdirParams{})!}
     l.set_full_logpath(log_dir + logfile)
-    l.log_to_console_too()
-    l.set_local_time(true)
     l.set_custom_time_format(logtime)
+    l.set_always_flush(true)
+    l.set_local_time(true)
+    l.log_to_console_too()
 
     // TODO: Identify whether debug logging is enabled.
     dbg := logger_debug_enabled_
@@ -53,6 +54,8 @@ fn main() {
         l.debug(o_bracket + daemon_name       + c_bracket)
         l.debug(o_bracket + server_port.str() + c_bracket)
     }
+
+    l.close()
 }
 
 // vim:set nu et ts=4 sw=4:
