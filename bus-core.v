@@ -19,6 +19,9 @@ import helper as h {dbg_, cleanup_}
 
 // main defines the microservice entry point.
 fn main() {
+    // Getting the daemon settings.
+    settings := h.get_settings_()
+
     // Creating and configuring the main logger of the daemon.
     mut l := log.Log{}
     if !os.exists(h.log_dir) {os.mkdir(h.log_dir, os.MkdirParams{})!}
@@ -28,18 +31,18 @@ fn main() {
     l.set_local_time(true)
     l.log_to_console_too()
 
-    // TODO: Identify whether debug logging is enabled.
-    dbg := h.logger_debug_enabled_
-
-    daemon_name := h.daemon_name_
-
-    // TODO: Get the port number used to run the inbuilt web server.
-    server_port := h.server_port_
+    // Identifying whether debug logging is enabled.
+    dbg := settings.value(h.dbg_enabled).bool()
 
     l.info(h.o_bracket + l.get_local_time().str() + h.c_bracket)
     l.info(h.o_bracket + dbg.str()                + h.c_bracket)
 
-    dbg_(dbg, l, h.o_bracket + daemon_name       + h.c_bracket)
+    daemon_name := settings.value(h.daemon_name).string()
+    dbg_(dbg, l, h.o_bracket + daemon_name + h.c_bracket)
+
+    // TODO: Get the port number used to run the inbuilt web server.
+    server_port := h.server_port_
+
     dbg_(dbg, l, h.o_bracket + server_port.str() + h.c_bracket)
 
     cleanup_(l)
