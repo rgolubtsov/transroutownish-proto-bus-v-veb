@@ -5,6 +5,5 @@ Module {
     license:      'MIT'
     repo_url:     'https://github.com/rgolubtsov/transroutownish-proto-bus-v-veb'
     repo_branch:  'main'
-    author:       'Radislav (Radicchio) Golubtsov'
     dependencies: []
 }
