@@ -74,7 +74,7 @@ $ make all  # <== Building the daemon.
 
 ## Running
 
-**Run** the microservice using its executable directly, built previously by the V frontend:
+**Run** the microservice using its executable directly, built previously by the V frontend or GNU Make's `all` target:
 
 ```
 $ ./bin/busd; echo $?
