@@ -30,8 +30,7 @@ const err_port_valid_must_be_pos_int
     + 'in the range ${min_port} .. ${max_port}. The default value '
     + 'of ${veb.default_port} will be used instead.'
 
-// settings defines the path and filename of the daemon settings
-//          (as a TOML config).
+// settings defines the path and filename of the daemon config.
 const settings = './etc/settings.conf'
 
 // min_port defines the minimum port number allowed.
