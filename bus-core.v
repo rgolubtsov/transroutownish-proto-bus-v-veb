@@ -40,9 +40,8 @@ fn main() {
     daemon_name := settings.value(h.daemon_name).string()
     dbg_(dbg, l, h.o_bracket + daemon_name + h.c_bracket)
 
-    // TODO: Get the port number used to run the inbuilt web server.
-    server_port := h.server_port_
-
+    // Getting the port number used to run the inbuilt web server.
+    server_port := h.get_server_port_(settings, l)
     dbg_(dbg, l, h.o_bracket + server_port.str() + h.c_bracket)
 
     cleanup_(l)

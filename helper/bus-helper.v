@@ -14,19 +14,31 @@ module helper
 
 import toml
 import log
+import veb
 
 // Helper constants.
-    const exit_failure = 1 //    Failing exit status.
-    const exit_success = 0 // Successful exit status.
-pub const o_bracket = '['
-pub const c_bracket = ']'
+    const exit_failure =   1 //    Failing exit status.
+    const exit_success =   0 // Successful exit status.
+pub const o_bracket    = '['
+pub const c_bracket    = ']'
 
 // Common error messages.
-const err_settings_not_found = 'FATAL: Unable to get daemon settings.'
+const err_settings_not_found
+    = 'FATAL: Unable to get daemon settings.'
+const err_port_valid_must_be_pos_int
+    = 'Valid server port must be a positive integer value, '
+    + 'in the range ${min_port} .. ${max_port}. The default value '
+    + 'of ${veb.default_port} will be used instead.'
 
 // settings defines the path and filename of the daemon settings
 //          (as a TOML config).
 const settings = './etc/settings.conf'
+
+// min_port defines the minimum port number allowed.
+const min_port = 1024
+
+// max_port defines the maximum port number allowed.
+const max_port = 49151
 
 // Logging-related constants.
 pub const log_dir = './log/'
@@ -39,12 +51,29 @@ pub const dbg_enabled = 'logger.debug.enabled'
 // daemon_name defines the daemon settings key for the daemon's public name.
 pub const daemon_name = 'daemon.name'
 
-pub const server_port_ = 8765
+// server_port defines the daemon settings key for the server port number.
+const server_port = 'server.port'
 
 // get_settings_ is a helper function. It is used to get the daemon settings.
 pub fn get_settings_() toml.Doc {
     return toml.parse_file(settings)
         or {eprintln(err_settings_not_found) exit(exit_failure)}
+}
+
+// get_server_port_ is a helper function. It retrieves the port number
+//                  used to run the inbuilt web server, from daemon settings.
+pub fn get_server_port_(settings toml.Doc, l log.Log) int {
+    port_number := settings.value(server_port).int()
+
+    if port_number != 0 {
+        if (port_number >= min_port) && (port_number <= max_port) {
+            return port_number
+        } else {
+            l.error(err_port_valid_must_be_pos_int) return veb.default_port
+        }
+    } else {
+        l.error(err_port_valid_must_be_pos_int) return veb.default_port
+    }
 }
 
 // dbg_ is a helper function. It is used to log messages for debugging aims
