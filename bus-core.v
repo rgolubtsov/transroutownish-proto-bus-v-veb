@@ -15,12 +15,12 @@ module main
 import log
 import os
 
-import helper as h {dbg_, cleanup_}
+import helper as h {get_settings_, get_server_port_, dbg_, cleanup_}
 
 // main defines the microservice entry point.
 fn main() {
     // Getting the daemon settings.
-    settings := h.get_settings_()
+    settings := get_settings_()
 
     // Creating and configuring the main logger of the daemon.
     mut l := log.Log{}
@@ -41,7 +41,7 @@ fn main() {
     dbg_(dbg, l, h.o_bracket + daemon_name + h.c_bracket)
 
     // Getting the port number used to run the inbuilt web server.
-    server_port := h.get_server_port_(settings, l)
+    server_port := get_server_port_(settings, l)
     dbg_(dbg, l, h.o_bracket + server_port.str() + h.c_bracket)
 
     cleanup_(l)
