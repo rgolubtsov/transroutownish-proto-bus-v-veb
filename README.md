@@ -63,7 +63,14 @@ $ BIN_DIR="bin"; \
   v -o ${BIN_DIR}/busd ${SRC_DIR}
 ```
 
-**TBD** :cd:
+One can also **build** the microservice using **GNU Make** (optional, but for convenience&mdash;it covers the same **V frontend** build workflow under the hood):
+
+```
+$ make clean
+...
+$ make all  # <== Building the daemon.
+...
+```
 
 ## Running
 
