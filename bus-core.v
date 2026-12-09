@@ -40,6 +40,10 @@ fn main() {
     daemon_name := settings.value(h.daemon_name).string()
     dbg_(dbg, l, h.o_bracket + daemon_name + h.c_bracket)
 
+    // Getting the routes data store path.
+    datastore_path := settings.value(h.ds_path).string()
+    dbg_(dbg, l, h.o_bracket + datastore_path + h.c_bracket)
+
     // Getting the port number used to run the inbuilt web server.
     server_port := get_server_port_(settings, l)
     dbg_(dbg, l, h.o_bracket + server_port.str() + h.c_bracket)

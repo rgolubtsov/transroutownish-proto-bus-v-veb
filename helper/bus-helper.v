@@ -50,6 +50,9 @@ pub const dbg_enabled = 'logger.debug.enabled'
 // daemon_name defines the daemon settings key for the daemon's public name.
 pub const daemon_name = 'daemon.name'
 
+// ds_path defines the daemon settings key for the routes data store path.
+pub const ds_path = 'routes.datastore.path'
+
 // server_port defines the daemon settings key for the server port number.
 const server_port = 'server.port'
 
