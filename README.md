@@ -51,7 +51,15 @@ $ sudo pacman -Syu base-devel tcc docker docker-buildx
 ...
 ```
 
-The V package can be installed from the AUR (Arch User Repository) since it is not yet added to the official Arch Linux repositories.
+The V package can be installed from the **[AUR](https://aur.archlinux.org "Arch User Repository")** (Arch User Repository) since it is not yet added to the official Arch Linux repositories&mdash;simply download a [tarball snapshot](https://aur.archlinux.org/cgit/aur.git/snapshot/vlang.tar.gz) of the [V AUR package](https://aur.archlinux.org/packages/vlang), extract it to a temporary directory and do build/install it system-wide:
+
+```
+$ mkdir -p aur/build && cd aur/build/
+$ tar -xvf ~/vlang.tar.gz
+...
+$ cd vlang/ && makepkg -sirc
+...
+```
 
 **TBD** :cd:
 
