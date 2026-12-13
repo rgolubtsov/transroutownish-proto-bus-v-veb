@@ -1,7 +1,7 @@
 #
 # Makefile
 # =============================================================================
-# Urban bus routing microservice prototype (V port). Version 0.0.3
+# Urban bus routing microservice prototype (V port). Version 0.0.4
 # =============================================================================
 # A daemon written in V, designed and intended to be run as a microservice,
 # implementing a simple urban bus routing prototype.
