@@ -1,7 +1,7 @@
 /*
  * bus-core.v
  * ============================================================================
- * Urban bus routing microservice prototype (V port). Version 0.0.3
+ * Urban bus routing microservice prototype (V port). Version 0.0.4
  * ============================================================================
  * A daemon written in V, designed and intended to be run as a microservice,
  * implementing a simple urban bus routing prototype.
@@ -14,6 +14,8 @@ module main
 
 import log
 import os
+
+import vseryakov.syslog as s
 
 import helper as h {get_settings_, get_server_port_, dbg_, cleanup_}
 
@@ -31,11 +33,17 @@ fn main() {
     l.set_local_time(true)
     l.log_to_console_too()
 
+    // Opening the system logger.
+    // Calling <syslog.h> openlog(NULL, LOG_CONS | LOG_PID, LOG_DAEMON);
+    s.open(os.base(arguments()[0]), s.log_cons | s.log_pid, s.log_daemon)
+
     // Identifying whether debug logging is enabled.
     dbg := settings.value(h.dbg_enabled).bool()
 
-    l.info(h.o_bracket + l.get_local_time().str() + h.c_bracket)
-    l.info(h.o_bracket + dbg.str()                + h.c_bracket)
+    local_time := h.o_bracket + l.get_local_time().str() + h.c_bracket
+    debug_nblr := h.o_bracket + dbg.str()                + h.c_bracket
+    l.info(local_time) s.info(local_time)
+    l.info(debug_nblr) s.info(debug_nblr)
 
     daemon_name := settings.value(h.daemon_name).string()
     dbg_(dbg, l, h.o_bracket + daemon_name + h.c_bracket)

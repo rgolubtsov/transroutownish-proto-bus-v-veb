@@ -70,6 +70,20 @@ V 0.5.2
 
 > **Note:** Since V is still in beta state and changing continuously, this project is currently being developed using the version of V given above, from 13th of July, 2026. Recently, on 5th of December, 2026 **V 0.5.3** has been released, but the V AUR package isn't updated yet.
 
+---
+
+Then pull and install all the necessary third-party modules:
+
+```
+$ v install
+Detected v.mod file inside the project directory. Using it...
+Scanning `vseryakov.syslog`...
+Installing `vseryakov.syslog`...
+Installed `vseryakov.syslog` in ~/.vmodules/vseryakov/syslog .
+```
+
+---
+
 **Build** the microservice using the **V frontend**:
 
 ```

@@ -1,7 +1,7 @@
 /*
  * helper/bus-helper.v
  * ============================================================================
- * Urban bus routing microservice prototype (V port). Version 0.0.3
+ * Urban bus routing microservice prototype (V port). Version 0.0.4
  * ============================================================================
  * A daemon written in V, designed and intended to be run as a microservice,
  * implementing a simple urban bus routing prototype.
@@ -15,6 +15,8 @@ module helper
 import toml
 import log
 import veb
+
+import vseryakov.syslog as s
 
 // Helper constants.
     const exit_failure =   1 //    Failing exit status.
@@ -83,12 +85,18 @@ pub fn get_server_port_(settings toml.Doc, l log.Log) int {
 pub fn dbg_(dbg bool, l log.Log, message string) {
     if dbg {
         l.debug(message)
+        s.debug(message)
     }
 }
 
 // cleanup_ is a helper function. It makes final cleanups, closes streams, etc.
 pub fn cleanup_(l log.Log) {
+    // Closing the logfile of the main logger of the daemon.
     l.close()
+
+    // Closing the system logger.
+    // Calling <syslog.h> closelog();
+    s.close()
 }
 
 // vim:set nu et ts=4 sw=4:
