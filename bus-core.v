@@ -14,7 +14,7 @@ module main
 
 import log
 import os
-import veb {run}
+import veb {run_at}
 
 import vseryakov.syslog as s
 
@@ -70,7 +70,11 @@ fn main() {
     l.info(msg_server_started) s.info(msg_server_started)
 
     // Trying to start up the inbuilt web server.
-    run[BusCore, HttpContext](mut bus, server_port)
+    run_at[BusCore, HttpContext](mut bus, veb.RunParams{
+        family: .ip // <== TCP IPv4 (defaults to IPv6).
+        port:   server_port
+        show_startup_message: false // <== Doesn't consult at all when no SSL.
+    })!
 
     cleanup_(l)
 }
