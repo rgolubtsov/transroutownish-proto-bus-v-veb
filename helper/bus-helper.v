@@ -32,6 +32,10 @@ const err_port_valid_must_be_pos_int
     + 'in the range ${min_port} .. ${max_port}. The default value '
     + 'of ${veb.default_port} will be used instead.'
 
+// Common notification messages.
+pub const msg_server_started = 'Server started on port '
+    const msg_server_stopped = 'Server stopped'
+
 // settings defines the path and filename of the daemon config.
 const settings = './etc/settings.conf'
 
@@ -91,6 +95,8 @@ pub fn dbg_(dbg bool, l log.Log, message string) {
 
 // cleanup_ is a helper function. It makes final cleanups, closes streams, etc.
 pub fn cleanup_(l log.Log) {
+    l.info(msg_server_stopped) s.info(msg_server_stopped)
+
     // Closing the logfile of the main logger of the daemon.
     l.close()
 
