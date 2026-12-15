@@ -14,10 +14,25 @@ module main
 
 import log
 import os
+import veb {run}
 
 import vseryakov.syslog as s
 
 import helper as h {get_settings_, get_server_port_, dbg_, cleanup_}
+
+// BusCore is the main web app struct that can contain arbitrary data items,
+//         all of which are accessible by all endpoints and shared between
+//         different web routes.
+struct BusCore {
+    ds_path string
+}
+
+// HttpContext struct holds the HTTP request-response pair
+//             (via the embedded `veb.Context` struct) and data items
+//             that are specific to each request.
+struct HttpContext {
+    veb.Context
+}
 
 // main defines the microservice entry point.
 fn main() {
@@ -40,21 +55,22 @@ fn main() {
     // Identifying whether debug logging is enabled.
     dbg := settings.value(h.dbg_enabled).bool()
 
-    local_time := h.o_bracket + l.get_local_time().str() + h.c_bracket
-    debug_nblr := h.o_bracket + dbg.str()                + h.c_bracket
-    l.info(local_time) s.info(local_time)
-    l.info(debug_nblr) s.info(debug_nblr)
-
     daemon_name := settings.value(h.daemon_name).string()
     dbg_(dbg, l, h.o_bracket + daemon_name + h.c_bracket)
 
     // Getting the routes data store path.
     datastore_path := settings.value(h.ds_path).string()
-    dbg_(dbg, l, h.o_bracket + datastore_path + h.c_bracket)
 
     // Getting the port number used to run the inbuilt web server.
     server_port := get_server_port_(settings, l)
-    dbg_(dbg, l, h.o_bracket + server_port.str() + h.c_bracket)
+
+    mut bus := &BusCore{ds_path: datastore_path}
+
+    msg_server_started := h.msg_server_started + server_port.str()
+    l.info(msg_server_started) s.info(msg_server_started)
+
+    // Trying to start up the inbuilt web server.
+    run[BusCore, HttpContext](mut bus, server_port)
 
     cleanup_(l)
 }
